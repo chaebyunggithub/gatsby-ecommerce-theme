@@ -20,6 +20,8 @@
     text-align: center;
     padding: 60px 0px;
     margin: 0px 30px;
+    position: relative;
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.02) 0%, rgba(8, 145, 178, 0.02) 100%);
 }
 
 .messageContainer p {
@@ -31,7 +33,12 @@
 }
 
 .gold {
-    color: var(--standard-gold);
+    color: var(--accent-gold);
+    transition: color 0.3s ease;
+}
+
+.gold:hover {
+    color: var(--accent-orange);
 }
 
 .contentTitle{
@@ -74,8 +81,8 @@
 }
 
 .linkContainers a:hover {
-    color: var(--standard-gold);
-    border-bottom: 1px solid var(--standard-gold);
+    color: var(--accent-orange);
+    border-bottom: 1px solid var(--accent-orange);
 }
 
 .blogsContainer {
@@ -84,6 +91,9 @@
 
 .sustainableContainer {
     margin: 96px 40px 0px 40px;
+    position: relative;
+    background: linear-gradient(135deg, rgba(13, 148, 136, 0.03) 0%, rgba(59, 130, 246, 0.03) 100%);
+    border-radius: 8px;
 }
 
 .socialContainer {
@@ -112,4 +122,34 @@
     .highlightContainer {
         margin: 88px 0px 40px 0px;
     }
+}
+
+/* Enhanced network-inspired styling */
+.newArrivalsContainer:hover .scroll-animate {
+    transform: translateY(-2px);
+}
+
+.collectionContainer {
+    position: relative;
+}
+
+.collectionContainer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, var(--soft-blue) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+.promotionContainer {
+    transition: all 0.3s ease;
+}
+
+.promotionContainer:hover {
+    box-shadow: 0 20px 40px rgba(30, 58, 138, 0.1);
 }

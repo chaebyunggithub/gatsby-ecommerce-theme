@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Helmet from 'react-helmet';
 import PropTypes from 'prop-types';
 
@@ -10,6 +10,39 @@ import * as styles from './Layout.module.css';
 import './Globals.css';
 
 const Layout = ({ props, children, disablePaddingBottom = false }) => {
+  useEffect(() => {
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+          entry.target.classList.add('slide-up');
+        }
+      });
+    }, observerOptions);
+
+    // Set up observer after component mounts
+    const setupObserver = () => {
+      const animateElements = document.querySelectorAll('.scroll-animate');
+      animateElements.forEach((element) => {
+        observer.observe(element);
+      });
+    };
+
+    // Delay setup to ensure DOM is ready
+    const timeoutId = setTimeout(setupObserver, 100);
+
+    return () => {
+      clearTimeout(timeoutId);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <>
       <Helmet>

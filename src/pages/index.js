@@ -27,17 +27,19 @@ const IndexPage = () => {
   return (
     <Layout disablePaddingBottom>
       {/* Hero Container */}
-      <Hero
-        maxWidth={'500px'}
-        image={'/banner1.png'}
-        title={'Essentials for a cold winter'}
-        subtitle={'Discover Autumn Winter 2021'}
-        ctaText={'shop now'}
-        ctaAction={goToShop}
-      />
+      <div className="scroll-animate">
+        <Hero
+          maxWidth={'500px'}
+          image={'/banner1.png'}
+          title={'Essentials for a cold winter'}
+          subtitle={'Discover Autumn Winter 2021'}
+          ctaText={'shop now'}
+          ctaAction={goToShop}
+        />
+      </div>
 
       {/* Message Container */}
-      <div className={styles.messageContainer}>
+      <div className={`${styles.messageContainer} scroll-animate delay-1 network-background`}>
         <p>
           This is a demonstration of the Sydney theme for verse by{' '}
           <span className={styles.gold}>matter design.</span>
@@ -49,7 +51,7 @@ const IndexPage = () => {
       </div>
 
       {/* Collection Container */}
-      <div className={styles.collectionContainer}>
+      <div className={`${styles.collectionContainer} scroll-animate delay-2`}>
         <Container size={'large'}>
           <Title name={'New Collection'} />
           <ProductCollectionGrid />
@@ -57,7 +59,7 @@ const IndexPage = () => {
       </div>
 
       {/* New Arrivals */}
-      <div className={styles.newArrivalsContainer}>
+      <div className={`${styles.newArrivalsContainer} scroll-animate delay-1`}>
         <Container>
           <Title name={'New Arrivals'} link={'/shop'} textLink={'view all'} />
           <ProductCardGrid
@@ -71,7 +73,7 @@ const IndexPage = () => {
       </div>
 
       {/* Highlight  */}
-      <div className={styles.highlightContainer}>
+      <div className={`${styles.highlightContainer} scroll-animate network-hover`}>
         <Container size={'large'} fullMobile>
           <Highlight
             image={'/highlight.png'}
@@ -87,7 +89,7 @@ const IndexPage = () => {
       </div>
 
       {/* Promotion */}
-      <div className={styles.promotionContainer}>
+      <div className={`${styles.promotionContainer} scroll-animate delay-3`}>
         <Hero image={'/banner2.png'} title={`-50% off \n All Essentials`} />
         <div className={styles.linkContainers}>
           <Link to={'/shop'}>WOMAN</Link>
@@ -105,7 +107,7 @@ const IndexPage = () => {
       />
 
       {/* Blog Grid */}
-      <div className={styles.blogsContainer}>
+      <div className={`${styles.blogsContainer} scroll-animate delay-2`}>
         <Container size={'large'}>
           <Title name={'Journal'} subtitle={'Notes on life and style'} />
           <BlogPreviewGrid data={blogData} />
@@ -113,7 +115,7 @@ const IndexPage = () => {
       </div>
 
       {/* Promotion */}
-      <div className={styles.sustainableContainer}>
+      <div className={`${styles.sustainableContainer} scroll-animate network-background`}>
         <Hero
           image={'/banner3.png'}
           title={'We are Sustainable'}
@@ -127,7 +129,7 @@ const IndexPage = () => {
       </div>
 
       {/* Social Media */}
-      <div className={styles.socialContainer}>
+      <div className={`${styles.socialContainer} scroll-animate delay-1`}>
         <Title
           name={'Styled by You'}
           subtitle={'Tag @sydney to be featured.'}
@@ -139,7 +141,9 @@ const IndexPage = () => {
           <img src={`/social/socialMedia4.png`} alt={'social media 4'} />
         </div>
       </div>
-      <AttributeGrid />
+      <div className="scroll-animate delay-3">
+        <AttributeGrid />
+      </div>
     </Layout>
   );
 };
